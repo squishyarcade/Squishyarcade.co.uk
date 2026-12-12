@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Squishy Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: soft cloud-banded sections, big rounded shop cards, floating squishy blobs */
+:root{
+  --bg:#ffffff; --ink:#171717; --ink-soft:#4a4a4a;
+  --pink:#FF1685; --mint:#16C9DF; --lemon:#FFD329; --sky:#16C9DF; --lilac:#FF941F; --peach:#FF941F;
+  --pink-d:#171717; --card:#ffffff;
+  --display:'Fredoka','Trebuchet MS',sans-serif; --body:'Nunito','Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main style="max-width:640px;margin:40px auto;padding:0 20px;text-align:center">
+  <img src="logo.jpg" alt="Squishy Arcade" style="width:220px;max-width:70%;height:auto">
+  <h1>Thank you for your order!</h1>
+  <p>Your payment went through. Your order number is <b id="o"></b>.</p>
+  <p>Stripe will email you a receipt. We'll pack your squishies and send them by UK standard delivery. Keep squishing, keep smiling and stay sparkly!</p>
+  <p><a class="btn" href="index.html" style="display:inline-block;text-decoration:none">Back to the shop</a></p>
+  <p><a href="returns-policy.png">Returns policy</a> &middot; <a href="safety-notice.png">Safety notice</a></p>
+</main>
+<script>var m=location.search.match(/order=(SA-[A-Z0-9]{6})/);document.getElementById('o').textContent=m?m[1]:'';</script>
+</body>
+</html>

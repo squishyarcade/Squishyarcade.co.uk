@@ -1,0 +1,5 @@
+SQUISHY ARCADE - STRIPE SETUP
+1. Put everything in this folder into a GitHub repository (upload the files, keep the netlify folder).
+2. Netlify > Add new site > Import from GitHub > pick the repo. Build command: leave blank. Publish directory: .
+3. Netlify > Site configuration > Environment variables > add STRIPE_SECRET_KEY = your Stripe secret key (starts sk_test_ for testing, sk_live_ for real).
+4. Deploy, then test with card 4242 4242 4242 4242, any future date, any CVC.

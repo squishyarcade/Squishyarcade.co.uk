@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squishy Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: soft cloud-banded sections, big rounded shop cards, floating squishy blobs */
+:root{
+  --bg:#ffffff; --ink:#171717; --ink-soft:#4a4a4a;
+  --pink:#FF1685; --mint:#16C9DF; --lemon:#FFD329; --sky:#16C9DF; --lilac:#FF941F; --peach:#FF941F;
+  --pink-d:#171717; --card:#ffffff;
+  --display:'Fredoka','Trebuchet MS',sans-serif; --body:'Nunito','Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:700;font-size:1.6rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo img{width:64px;height:auto;display:block}
+.logo span{line-height:1.05}.logo b{font-weight:700;-webkit-text-stroke:1.5px #171717;paint-order:stroke fill;text-shadow:0 2px 0 #171717}.lg-p{color:#FF1685}.lg-t{color:#16C9DF}.logo small{display:block;font-family:var(--body);font-weight:600;font-size:.75rem;color:var(--ink-soft);margin-top:2px}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:800;padding:8px 14px;border-radius:999px}
+.nav a:hover{background:var(--lemon)}
+.basket-btn{background:var(--mint);border:3px solid var(--ink);font:inherit;font-weight:800;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+.basket-btn:hover{background:#0fb0c4}
+</style>
+<header class="top">
+  <a class="logo" href="#top"><img src="logo.jpg" alt=""><span><b class="lg-p">Squishy</b> <b class="lg-t">Arcade</b></span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#order">How to order</a>
+    <a href="#safety">Safety and returns</a>
+    <button class="basket-btn" id="openBasket" type="button">Basket (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<style>
+.hero{max-width:1100px;margin:8px auto 0;padding:32px 20px 56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:700}
+.hero h1 span{color:var(--pink);-webkit-text-stroke:0}
+.hero h1 em{font-style:normal;color:#0fb0c4}
+.hero p{font-size:1.2rem;color:var(--ink-soft);max-width:34ch;margin:16px 0 24px}
+.btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:1.1rem;background:var(--pink);color:#fff;border-radius:999px;padding:14px 28px;text-decoration:none;cursor:pointer;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+.btn.alt{background:var(--sky)}
+.stage{width:100%;max-width:600px;justify-self:center;display:block;height:auto;border:3px solid var(--ink);border-radius:28px;box-shadow:0 7px 0 var(--ink)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-bottom:32px}.stage{max-width:100%}}
+</style>
+<section class="hero" id="top">
+  <div>
+    <h1>Welcome to <span>Squishy</span> <em>Arcade</em></h1>
+    <p>Squishies, slime, fidgets and lots more. Come and pick your new favourite.</p>
+    <a class="btn" href="#shop">See the squishies</a>
+  </div>
+  <img class="stage" src="story.jpg" alt="Hey, welcome to Squishy Arcade! Hi, I'm the 9-year-old little boss behind Squishy Arcade. I love anything squishy, slimy, fidgety, glittery, colourful and fun. So I had a big idea: why not start my very own shop and share all my favourite things with you? And that's how Squishy Arcade was born. I can't wait to find lots of amazing goodies for you to squish, squeeze, stretch and play with. Every order is packed with lots of love, excitement and a little sprinkle of sparkle. Thank you so much for visiting my little shop and supporting my big dream. Keep squishing, keep smiling and stay sparkly! Lots of love, your little Squishy Arcade boss.">
+</section>
+
+<style>
+.band{padding:56px 20px;position:relative}
+.band.pink{background:var(--pink);color:#fff}
+.band.pink h2{color:#fff;-webkit-text-stroke:0;text-shadow:0 3px 0 #171717}
+.band.pink p{color:#171717}
+.band.pink .fact{color:var(--ink)}
+.band.pink .fact b{color:var(--ink)}
+.band.yel{background:var(--lemon)}
+.band{border-top:4px solid var(--ink)}
+.band.mint{background:var(--mint)}
+.wrap{max-width:1100px;margin:0 auto}
+.band h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:8px}
+.lead{color:var(--ink);margin:0 0 28px;max-width:52ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{font:inherit;font-weight:800;border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 7px 0 var(--ink)}
+.pic{border-radius:20px;aspect-ratio:1/1;display:grid;place-items:center;cursor:pointer;border:0;width:100%;padding:0}
+.pic{background:#fff;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.rand{margin:0;font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.notices{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.notices a{display:block;width:170px;text-align:center;color:var(--ink);font-weight:800;font-size:.85rem;text-decoration:none}
+.notices img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);background:#fff;margin-bottom:10px}
+.foot-link{color:#fff;font-weight:800}
+.card h3{font-size:1.3rem}
+.card .tag{font-size:.85rem;font-weight:800;color:var(--ink-soft)}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.price{font-family:var(--display);font-weight:600;font-size:1.2rem}
+.add{font:inherit;font-size:.92rem;font-weight:800;border:3px solid var(--ink);background:var(--lilac);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.add:hover{background:var(--lemon)}
+.note{font-size:.9rem;color:var(--ink);margin-top:20px}
+.squish{animation:squish .45s ease}
+@keyframes squish{0%{transform:scale(1)}30%{transform:scale(1.15,.8)}60%{transform:scale(.92,1.1)}100%{transform:scale(1)}}
+.bob{animation:bob 4s ease-in-out infinite}
+.add.done{background:var(--mint)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:26px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;font-weight:800;z-index:30;transition:opacity .25s,transform .25s;width:max-content;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:var(--lemon);color:var(--ink);border:0;border-radius:999px;font:inherit;font-weight:800;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.2);background:var(--pink);color:#fff}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+</style>
+<section class="band yel" id="shop">
+  <div class="wrap">
+    <h2>Shop the arcade</h2>
+    <p class="lead">Squishies, slime, fidgets and lots more. Tap a toy to give it a squeeze, then add your favourites to the basket.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter squishies"></div>
+    <div class="grid" id="grid"></div>
+    
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.about>div:first-child{background:#fff;border:3px solid var(--ink);border-radius:28px;padding:28px;box-shadow:0 7px 0 var(--ink)}
+.band.pink .about>div:first-child h2{color:var(--pink);text-shadow:none;margin-bottom:14px}
+.about>div:first-child p{margin:0 0 14px;max-width:60ch}
+.about .signoff{margin:18px 0 0;padding-left:16px;border-left:6px solid var(--mint);font-family:var(--display);font-weight:500;font-size:1.1rem}
+.about .signoff strong{display:block;color:var(--pink);margin-top:6px}
+.portrait{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:28px;background:#fff;box-shadow:0 7px 0 var(--ink)}
+.about{grid-template-columns:minmax(0,860px);justify-content:center}
+.about .story{display:block;width:100%;height:auto;border-radius:18px}
+.about .story.mark{max-width:420px;margin:0 auto}
+.about>div:first-child{padding:16px}
+.band.pink .about>div:first-child h2{text-align:center;margin:6px 0 14px}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.fact{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:16px 20px;display:flex;gap:14px;align-items:center}
+.fact b{font-family:var(--display);font-size:1.15rem;display:block}
+.dot{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink)}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band pink" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Welcome to Squishy Arcade</h2>
+      <img class="story mark" src="logo.jpg" alt="Squishy Arcade logo with a bao bun, a bubble tea and smiling stars in front of a claw machine">
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="dot" style="background:var(--lemon)"></span><span><b>Squishies, slime, fidgets and more</b>Plus the newest trending toys.</span></div>
+      <div class="fact"><span class="dot" style="background:var(--mint)"></span><span><b>Made for playing</b>Squish, squeeze and stretch.</span></div>
+      <div class="fact"><span class="dot" style="background:var(--sky)"></span><span><b>Packed with love</b>Every order gets a sprinkle of sparkle.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.step{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:22px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:var(--lemon);font-family:var(--display);font-weight:700;margin-bottom:10px}
+.step h3{font-size:1.25rem;margin-bottom:6px}
+.step p{margin:0;color:var(--ink)}
+</style>
+<section class="band mint" id="order">
+  <div class="wrap">
+    <h2>How to order</h2>
+    <p class="lead">Ordering is easy. Ask a grown-up to help you send your list.</p>
+    <div class="steps">
+      <div class="step"><h3>Pick</h3><p>Choose your squishies and add them to the basket.</p></div>
+      <div class="step"><h3>Copy</h3><p>Open the basket, add your details and press Copy my order.</p></div>
+      <div class="step"><h3>Send</h3><p>Paste it into an email to hello@squishyarcade.co.uk. We reply to confirm and tell you how to pay.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:36px 20px 48px;text-align:center;color:#fff;background:var(--ink)}
+footer b{font-family:var(--display);font-size:1.4rem;color:var(--lemon)}
+.drawer{position:fixed;inset:0;background:rgba(23,23,23,.55);display:none;justify-content:flex-end;z-index:20}
+.drawer.open{display:flex}
+.panel{background:var(--bg);width:min(420px,100%);height:100%;padding:22px 20px;display:flex;flex-direction:column;gap:14px;overflow:auto;border-radius:28px 0 0 28px}
+.panel h2{font-size:1.8rem}
+.line{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px}
+.line .sw{flex:none;width:36px;height:36px;border-radius:50%}
+.line .nm{flex:1;font-weight:800}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--lilac);font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-family:var(--display);font-size:1.3rem}
+.msg{width:100%;min-height:130px;border-radius:16px;border:3px solid var(--ink);padding:10px;font:inherit;color:var(--ink);background:#fff}
+.close{align-self:flex-end;border:3px solid var(--ink);background:var(--lemon);color:var(--ink);font:inherit;font-weight:800;border-radius:999px;padding:6px 14px;cursor:pointer}
+.status{min-height:1.4em;font-weight:800;color:#0a7f90}
+</style>
+<section class="band yel" id="safety">
+  <div class="wrap safety">
+    <h2>Safety and returns</h2>
+    <p class="lead">Please read these before you order. Tap a notice to open it full size.</p>
+    <div class="notices">
+      <a href="safety-notice.png" target="_blank" rel="noopener" id="returns-safety"><img src="safety-notice.png" alt="Important product safety notice from Squishy Arcade. Adult supervision: use products in line with the age recommendations and safety instructions supplied with each item, supervise young children, keep small parts away from children who may put objects in their mouths, and keep products away from babies and children under the recommended age. Slime and sensory products: they are not food and must never be eaten, wash hands after handling slime, avoid contact with eyes, mouth and broken or irritated skin, stop use if irritation occurs, and follow product instructions and warnings. Product care: use products only for their intended purpose, do not use damaged or broken toys, store products away from pets, heat and direct sunlight, and dispose of damaged or deteriorated products responsibly. Customers should follow the manufacturer's instructions, age recommendations and safety warnings. This notice does not remove or limit any consumer rights or legal responsibilities that cannot lawfully be excluded. If you have any questions about a product, its ingredients or suitability for your child, please contact us before use." loading="lazy"><span>Product safety notice</span></a>
+      <a href="returns-policy.png" target="_blank" rel="noopener" id="returns"><img src="returns-policy.png" alt="Squishy Arcade returns, refunds and exchanges policy. Change-of-mind returns: we do not offer exchanges or accept voluntary returns just because you changed your mind, subject to your statutory consumer rights. For online purchases you may have a legal right to cancel within 14 days of receiving your goods under the Consumer Contracts Regulations 2013, so contact us within that period; where a cancellation is valid, items must be returned within 14 days of notifying us and return postage is the customer's responsibility unless the law requires otherwise. Faulty, damaged or incorrect items: your statutory rights are not affected; contact Hello@squishyarcade.co.uk as soon as possible with your order number and photographs, and we will deal with it under the Consumer Rights Act 2015, which may mean a refund, repair or replacement. Exchanges: not offered as a standard service; you are welcome to place a new order. Contact: www.squishyarcade.co.uk, Instagram @squishy.arcade, email Hello@squishyarcade.co.uk." loading="lazy"><span>Returns, refunds and exchanges</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Squishy Arcade</b><br>
+  Squishies, slime, fidgets and lots more. Please ask a grown-up before you order.<br>
+  <a class="foot-link" href="#safety">Safety and returns</a>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="bTitle">
+  <div class="panel">
+    <button class="close" id="closeBasket" type="button">Close</button>
+    <h2 id="bTitle">Your basket</h2>
+    <div id="lines"></div>
+    <div class="total"><span>Total</span><span id="total">£0.00</span></div>
+    <p style="margin:0;font-size:.95rem">Delivery is added automatically. You'll enter your name, address and phone number on the secure payment page.</p>
+    <button class="btn" id="pay" type="button">Pay securely</button>
+    <div class="status" id="payStatus" role="status"></div>
+    <details style="margin-top:6px"><summary style="font-weight:800;cursor:pointer">Prefer to order by email instead?</summary>
+    <label for="who" style="font-weight:800">Full name</label>
+    <input id="who" class="msg" style="min-height:0;height:44px" type="text" placeholder="First and last name" autocomplete="name">
+    <label for="em" style="font-weight:800">Email</label>
+    <input id="em" class="msg" style="min-height:0;height:44px" type="email" placeholder="you@example.com" autocomplete="email">
+    <label for="ph" style="font-weight:800">Contact number</label>
+    <input id="ph" class="msg" style="min-height:0;height:44px" type="tel" placeholder="Mobile or home number" autocomplete="tel">
+    <label for="ad" style="font-weight:800">Delivery address</label>
+    <textarea id="ad" class="msg" style="min-height:90px" placeholder="House number and street, town, postcode" autocomplete="street-address"></textarea>
+    <label for="msg" style="font-weight:800">Your order message</label>
+    <textarea id="msg" class="msg" readonly></textarea>
+    <p style="margin:0;font-size:.95rem">Press <b>Copy my order</b> and paste it into an email to <b>hello@squishyarcade.co.uk</b>, or press <b>Open email</b>.</p>
+    <button class="btn" id="copy" type="button">Copy my order</button>
+    <a class="btn alt" id="mail" href="mailto:hello@squishyarcade.co.uk" style="text-align:center">Open email</a>
+    </details>
+    <div class="status" id="status" role="status"></div>
+  </div>
+</div>
+
+<script>
+var PRODUCTS=[
+ {
+  "id": 1,
+  "name": "Alien Egg with Baby",
+  "kind": "Under £3",
+  "price": 1.99,
+  "img": "images/01-alien-egg-with-baby.jpg"
+ },
+ {
+  "id": 2,
+  "name": "8.5cm Burger Slime",
+  "kind": "£3 to £6",
+  "price": 3.49,
+  "img": "images/02-8-5cm-burger-slime.jpg"
+ },
+ {
+  "id": 3,
+  "name": "Sugar Squishy Balloon Dog",
+  "kind": "Under £3",
+  "price": 2.49,
+  "img": "images/03-sugar-squishy-balloon-dog.jpg"
+ },
+ {
+  "id": 4,
+  "name": "Scrunchems The Big Controller",
+  "kind": "Over £6",
+  "price": 10.99,
+  "img": "images/04-scrunchems-the-big-controller.jpg"
+ },
+ {
+  "id": 5,
+  "name": "Squeeze Ball 6cm",
+  "kind": "Under £3",
+  "price": 1.99,
+  "img": "images/05-squeeze-ball-6cm.jpg"
+ },
+ {
+  "id": 6,
+  "name": "Jumbo Squishy Cheese",
+  "kind": "Over £6",
+  "price": 8.99,
+  "img": "images/06-jumbo-squishy-cheese.jpg"
+ },
+ {
+  "id": 7,
+  "name": "15cm Jumbo Squishy Burger",
+  "kind": "Over £6",
+  "price": 10.99,
+  "img": "images/07-15cm-jumbo-squishy-burger.jpg"
+ },
+ {
+  "id": 8,
+  "name": "Jumbo Squishy Pineapple",
+  "kind": "Over £6",
+  "price": 10.99,
+  "img": "images/08-jumbo-squishy-pineapple.jpg"
+ },
+ {
+  "id": 9,
+  "name": "Scrunchems The Big Baguette",
+  "kind": "Over £6",
+  "price": 10.99,
+  "img": "images/09-scrunchems-the-big-baguette.jpg"
+ },
+ {
+  "id": 10,
+  "name": "7.5cm Maltose Sparkle '67' Squishy",
+  "kind": "Under £3",
+  "price": 2.49,
+  "img": "images/10-7-5cm-maltose-sparkle-67-squishy.jpg"
+ },
+ {
+  "id": 11,
+  "name": "Neon Squishy Ball",
+  "kind": "Under £3",
+  "price": 1.99,
+  "img": "images/11-neon-squishy-ball.jpg"
+ },
+ {
+  "id": 12,
+  "name": "Scrunchems Jumbo Squishy Donut",
+  "kind": "Over £6",
+  "price": 11.99,
+  "img": "images/12-scrunchems-jumbo-squishy-donut.jpg"
+ },
+ {
+  "id": 13,
+  "name": "Scrunchems 3 Pack Mini Sugar Cubes",
+  "kind": "£3 to £6",
+  "price": 5.49,
+  "img": "images/13-scrunchems-3-pack-mini-sugar-cubes.jpg"
+ },
+ {
+  "id": 14,
+  "name": "Scrunchems Giant Sugar Cube",
+  "kind": "Over £6",
+  "price": 7.49,
+  "img": "images/14-scrunchems-giant-sugar-cube.jpg"
+ },
+ {
+  "id": 15,
+  "name": "5cm Maltose Fuzzy Cube",
+  "kind": "Under £3",
+  "price": 2.49,
+  "img": "images/15-5cm-maltose-fuzzy-cube.jpg"
+ },
+ {
+  "id": 16,
+  "name": "Squishy Highland Cow",
+  "kind": "Under £3",
+  "price": 2.49,
+  "img": "images/16-squishy-highland-cow.jpg"
+ },
+ {
+  "id": 17,
+  "name": "7cm Frosted Maltose Gumdrop",
+  "kind": "Under £3",
+  "price": 2.49,
+  "img": "images/17-7cm-frosted-maltose-gumdrop.jpg"
+ },
+ {
+  "id": 18,
+  "name": "Sugar Squishy Goose",
+  "kind": "Under £3",
+  "price": 2.99,
+  "img": "images/18-sugar-squishy-goose.jpg"
+ },
+ {
+  "id": 19,
+  "name": "Jumbo Sugar Squishy Ice Cube",
+  "kind": "£3 to £6",
+  "price": 4.99,
+  "img": "images/19-jumbo-sugar-squishy-ice-cube.jpg"
+ },
+ {
+  "id": 20,
+  "name": "Scrunchems 3 Pack Sugar Squishy Kittens",
+  "kind": "£3 to £6",
+  "price": 5.49,
+  "img": "images/20-scrunchems-3-pack-sugar-squishy-kittens.jpg"
+ },
+ {
+  "id": 21,
+  "name": "Rainbow Caticorn Maltose Dumpling",
+  "kind": "£3 to £6",
+  "price": 3.99,
+  "img": "images/21-rainbow-caticorn-maltose-dumpling.jpg"
+ },
+ {
+  "id": 22,
+  "name": "Scrunchems Maltose Ice Lollies",
+  "kind": "£3 to £6",
+  "price": 4.99,
+  "img": "images/22-scrunchems-maltose-ice-lollies.jpg"
+ },
+ {
+  "id": 23,
+  "name": "Assorted Click Cube",
+  "kind": "Under £3",
+  "price": 2.99,
+  "img": "images/23-assorted-click-cube.jpg"
+ },
+ {
+  "id": 24,
+  "name": "Pack of 3 Squeeze Bauble Christmas Cubes",
+  "kind": "£3 to £6",
+  "price": 4.99,
+  "img": "images/24-pack-of-3-squeeze-bauble-christmas-cubes.jpg"
+ },
+ {
+  "id": 25,
+  "name": "6cm Sugar Squishy Ice Cubes",
+  "kind": "Under £3",
+  "price": 2.49,
+  "img": "images/25-6cm-sugar-squishy-ice-cubes.jpg"
+ },
+ {
+  "id": 26,
+  "name": "Cutiekins Large Squishy Axolotl",
+  "kind": "£3 to £6",
+  "price": 5.99,
+  "img": "images/26-cutiekins-large-squishy-axolotl.jpg"
+ },
+ {
+  "id": 27,
+  "name": "10cm Maltose Sugar Baby",
+  "kind": "Under £3",
+  "price": 2.99,
+  "img": "images/27-10cm-maltose-sugar-baby.jpg"
+ },
+ {
+  "id": 28,
+  "name": "Squish Squeeze Mega Cube",
+  "kind": "Over £6",
+  "price": 7.99,
+  "img": "images/28-squish-squeeze-mega-cube.jpg"
+ },
+ {
+  "id": 30,
+  "name": "Sugar Squishy Mystery Box",
+  "kind": "Under £3",
+  "price": 1.99,
+  "img": "images/30-sugar-squishy-mystery-box.jpg"
+ },
+ {
+  "id": 29,
+  "name": "UK Standard Delivery",
+  "kind": "Delivery",
+  "price": 4.99,
+  "img": "images/29-uk-standard-delivery.jpg",
+  "delivery": true
+ }
+];
+var DELIVERY_ID=29,SITE='https://squishyarcade.co.uk/',lastRows=[],lastTotal=0;
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}
+function orderHtml(){var h='<div style="font-family:Arial,sans-serif"><p>Hi Squishy Arcade! I would like to order.</p><p><b>Order number: '+orderNo+'</b></p><table cellpadding="6" cellspacing="0" style="border-collapse:collapse">';lastRows.forEach(function(r){h+='<tr><td style="border-bottom:1px solid #ddd"><img src="'+SITE+r.p.img.replace('images/','images/thumb/')+'" width="90" height="90" alt="'+esc(r.p.name)+'"></td><td style="border-bottom:1px solid #ddd"><b>'+r.q+' x '+esc(r.p.name)+'</b><br>'+money(r.q*r.p.price)+'</td></tr>'});h+='</table><p><b>Total: '+money(lastTotal)+'</b></p><p>Name: '+esc(g('who'))+'<br>Email: '+esc(g('em'))+'<br>Phone: '+esc(g('ph'))+'<br>Address: '+esc(g('ad'))+'</p></div>';return h}
+function newOrderNo(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='SA-',a=new Uint32Array(6);try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<6;i++)a[i]=Math.floor(Math.random()*4294967296)}for(var j=0;j<6;j++)s+=c.charAt(a[j]%c.length);return s}
+var orderNo=newOrderNo(),used=false;
+function realItems(){var n=0;PRODUCTS.forEach(function(p){if(!p.delivery&&cart[p.id])n+=cart[p.id]});return n}
+function ensureDelivery(){if(realItems()&&!cart[DELIVERY_ID])cart[DELIVERY_ID]=1}
+var cart={},cat='All',tt;
+function g(i){return document.getElementById(i).value.trim()}
+function notify(name){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML='<span>✓ '+name+' added to your basket</span><button type="button" id="viewB">View basket</button>';t.classList.add('show');document.getElementById('viewB').onclick=function(){t.classList.remove('show');setDrawer(true)};clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3500);var bb=document.getElementById('openBasket');bb.classList.remove('bump');void bb.offsetWidth;bb.classList.add('bump')}
+function money(n){return '£'+n.toFixed(2)}
+function renderFilters(){
+  var kinds=['All'].concat(PRODUCTS.map(function(p){return p.kind}).filter(function(k,i,a){return a.indexOf(k)===i}));
+  var el=document.getElementById('filters');el.innerHTML='';
+  kinds.forEach(function(k){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=k;b.setAttribute('aria-pressed',k===cat);b.onclick=function(){cat=k;renderFilters();renderGrid()};el.appendChild(b)});
+}
+function renderGrid(){
+  var g=document.getElementById('grid');g.innerHTML='';
+  PRODUCTS.filter(function(p){return cat==='All'||p.kind===cat}).forEach(function(p){
+    var d=document.createElement('article');d.className='card';
+    d.innerHTML='<button class="pic" type="button" aria-label="Squish the '+p.name+'"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"></button><h3>'+p.name+'</h3><div class="row"><span class="price">'+money(p.price)+'</span><button class="add" type="button">Add to basket</button></div>'+(p.delivery?'<p class="rand">Added automatically at checkout</p>':'<p class="rand">Random colour selection on order</p>');
+    var pic=d.querySelector('.pic');
+    pic.onclick=function(){var s=pic.firstChild;s.classList.remove('squish');void s.getBoundingClientRect();s.classList.add('squish')};
+    d.querySelector('.add').onclick=function(){cart[p.id]=p.delivery?1:(cart[p.id]||0)+1;update();pic.onclick();notify(p.name);var ab=this;ab.textContent='Added \u2713';ab.classList.add('done');setTimeout(function(){ab.textContent='Add to basket';ab.classList.remove('done')},1500)};
+    g.appendChild(d);
+  });
+}
+function update(){
+  var n=0,t=0,lines=document.getElementById('lines');lines.innerHTML='';
+  var text=[],rows=[];
+  if(!realItems())delete cart[DELIVERY_ID];
+  PRODUCTS.forEach(function(p){
+    var q=cart[p.id];if(!q)return;if(!p.delivery)n+=q;t+=q*p.price;text.push(q+' x '+p.name+' ('+money(q*p.price)+')\n   Photo: '+SITE+p.img.replace('images/','images/thumb/'));rows.push({p:p,q:q});
+    var l=document.createElement('div');l.className='line';
+    l.innerHTML='<img class="sw" src="'+p.img+'" alt="" style="object-fit:cover;border:3px solid #171717"><span class="nm">'+p.name+'</span>'+(p.delivery?'<span class="qty"><span>'+money(p.price)+'</span></span>':'<span class="qty"><button type="button" aria-label="Fewer '+p.name+'">-</button><span>'+q+'</span><button type="button" aria-label="More '+p.name+'">+</button></span>');
+    if(!p.delivery){var bs=l.querySelectorAll('button');
+    bs[0].onclick=function(){cart[p.id]--;if(!cart[p.id])delete cart[p.id];update()};
+    bs[1].onclick=function(){cart[p.id]++;update()};}
+    lines.appendChild(l);
+  });
+  if(!n)lines.innerHTML='<p>Your basket is empty. Add a squishy to start.</p>';
+  lastRows=rows;lastTotal=t;
+  document.getElementById('count').textContent=n;
+  document.getElementById('total').textContent=money(t);
+  var who=document.getElementById('who').value.trim();
+  document.getElementById('msg').value=n?('Hi Squishy Arcade! I would like to order.\nOrder number: '+orderNo+'\n\n'+text.join('\n')+'\nTotal: '+money(t)+'\n\nName: '+who+'\nEmail: '+g('em')+'\nPhone: '+g('ph')+'\nAddress: '+g('ad')):'';
+}
+function setDrawer(o){if(o){if(used){orderNo=newOrderNo();used=false}ensureDelivery();update()}var d=document.getElementById('drawer');d.classList.toggle('open',o);if(o)document.getElementById('closeBasket').focus()}
+document.getElementById('openBasket').onclick=function(){setDrawer(true)};
+document.getElementById('closeBasket').onclick=function(){setDrawer(false)};
+document.getElementById('drawer').onclick=function(e){if(e.target.id==='drawer')setDrawer(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false)});
+['who','em','ph','ad'].forEach(function(i){document.getElementById(i).oninput=update});
+document.getElementById('mail').onclick=function(e){var s=document.getElementById('status');if(!document.getElementById('msg').value){e.preventDefault();s.textContent='Add a squishy first.';return}if(!g('who')||!g('em')||!g('ph')||!g('ad')){e.preventDefault();s.textContent='Please fill in your name, email, number and address first.';return}ensureDelivery();update();var on=orderNo;this.href='mailto:hello@squishyarcade.co.uk?subject='+encodeURIComponent('Squishy Arcade order '+on+' from '+g('who'))+'&body='+encodeURIComponent(document.getElementById('msg').value);used=true};
+document.getElementById('copy').onclick=function(){
+  var m=document.getElementById('msg'),s=document.getElementById('status');
+  if(!m.value){s.textContent='Add a squishy first.';return}
+  if(!g('who')||!g('em')||!g('ph')||!g('ad')){s.textContent='Please fill in your name, email, number and address first.';return}
+  ensureDelivery();update();var on=orderNo;m.select();
+  var ok=function(){used=true;s.textContent='Copied! Your order number is '+on+'. Now paste it into an email to hello@squishyarcade.co.uk and send it. Product pictures are included.'};
+  var no=function(){s.textContent='Press and hold the message to copy it.'};
+  var plain=function(){try{navigator.clipboard.writeText(m.value).then(ok,no)}catch(e){no()}};
+  try{if(window.ClipboardItem&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([orderHtml()],{type:'text/html'}),'text/plain':new Blob([m.value],{type:'text/plain'})})]).then(ok,plain)}else plain()}catch(e){plain()}
+};
+
+document.getElementById('pay').onclick=function(){
+  var st=document.getElementById('payStatus'),btn=this;
+  if(!realItems()){st.textContent='Add a squishy first.';return}
+  ensureDelivery();update();
+  var items=[];PRODUCTS.forEach(function(p){if(cart[p.id])items.push({id:p.id,q:cart[p.id]})});
+  btn.disabled=true;st.textContent='Taking you to the secure payment page...';
+  fetch('/.netlify/functions/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderNo:orderNo,items:items})})
+   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw new Error(j.error||'failed');return j})})
+   .then(function(j){used=true;window.location.href=j.url})
+   .catch(function(){btn.disabled=false;st.textContent='Sorry, payment could not start. Please try again, or order by email below.'});
+};
+renderFilters();renderGrid();update();
+</script>
+</body>
+</html>
